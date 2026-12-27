@@ -1,0 +1,29 @@
+# pytest 测试框架的核心配置文件
+# 把环境地址、设备信息、超时时间、账密这些会变的数据从代码里统一抽取出来，在一个文件内集中管理
+# 只能用空格缩进，冒号后必须空格，短横线后必须空格
+# 键值对、嵌套结构、列表：缩进 + “-”、标量、URL 建议加引号避免歧义
+
+# Appium 服务地址
+appium:
+  server: http://127.0.0.1:4723
+
+# 设备
+device:
+  udid: 127.0.0.1:21503
+
+# 被测 APP
+# adb shell dumpsys window | findstr mCurrentFocus
+# adb shell cmd package resolve-activity --brief com.saucelabs.mydemoapp.android
+app:
+  package: com.saucelabs.mydemoapp.android
+  activity: .view.activities.SplashActivity
+  wait_activity: com.saucelabs.mydemoapp.android.view.activities.MainActivity
+  # 不重置 app 数据
+  no_reset: true
+  # 进程常驻后台，no_reset 下 Appium 会跳过启动，强制每次会话拉起
+  force_launch: true
+
+# 显式等待
+timeout:
+  element: 10
+  result: 5

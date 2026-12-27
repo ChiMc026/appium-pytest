@@ -1,0 +1,17 @@
+# 登录用例
+# "-" 表示一个列表项
+# 用 field 这个字符串知道改看哪个输入框的提示
+fail_cases:
+  - field: "username"
+    username: ""
+    password: "00000000"
+    expected: "Username is required"
+  - field: "password"
+    username: bod@example.com
+    password: ""
+    expected: "Enter Password"
+
+success_case:
+  - username: bod@example.com
+    password: "10203040"
+    expected: True
